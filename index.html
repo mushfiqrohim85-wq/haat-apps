@@ -109,8 +109,14 @@ function renderHaatBazarCard() {
  const meta = document.createElement("div"); meta.className = "release-meta"; meta.textContent = "সর্বশেষ Release খোঁজা হচ্ছে…";
  const notes = document.createElement("p"); notes.className = "release-notes"; notes.textContent = "";
  const actions = document.createElement("div"); actions.className = "release-actions";
- const primary = document.createElement("a"); primary.className = "download disabled"; primary.textContent = "Checking Latest Release…";
- primary.setAttribute("aria-label", "Download latest HaatBazar release");
+ const primary = document.createElement("a");
+ // Always show a working fallback link immediately, even if GitHub API is blocked.
+ primary.className = "download ready";
+ primary.href = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+ primary.textContent = "⬇ HaatBazar Download";
+ primary.target = "_blank";
+ primary.rel = "noopener noreferrer";
+ primary.setAttribute("aria-label", "Download or view the latest HaatBazar release");
  actions.append(primary);
  card.append(top, desc, meta, notes, actions);
  grid.append(card);
@@ -169,7 +175,7 @@ async function loadLatestHaatBazarRelease(ui) {
    ui.notes.textContent = "ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা GitHub Release পেজ দেখুন।";
    ui.primary.className = "download ready";
    ui.primary.href = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
-   ui.primary.textContent = "Open GitHub Releases";
+   ui.primary.textContent = "⬇ HaatBazar Download";
    ui.primary.target = "_blank";
    ui.primary.rel = "noopener noreferrer";
  }

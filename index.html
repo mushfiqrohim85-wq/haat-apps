@@ -1,36 +1,77 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b16">
-<title>HAAT APPS | Admin Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="HAAT APPS — Android apps by Haat. Explore apps and download APKs.">
+<title>HAAT APPS | Official App Store</title>
 <style>
-:root{--bg:#071b16;--panel:#102820;--panel2:#14352b;--green:#20c779;--mint:#9af0c7;--text:#f2fff8;--muted:#a9c5b7;--line:#285243;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#174b37 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}.wrap{width:min(760px,92%);margin:35px auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;font-size:22px}.brand span{color:var(--green)}.pill{font-size:12px;color:var(--mint);border:1px solid var(--line);padding:6px 10px;border-radius:30px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;margin:15px 0}.card h2{margin:0 0 8px;font-size:21px}.muted{color:var(--muted);font-size:14px;line-height:1.65}label{display:block;font-size:13px;color:var(--mint);font-weight:700;margin:15px 0 7px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071b16;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--green)}textarea{min-height:90px;resize:vertical}button,.btn{border:0;border-radius:11px;background:var(--green);color:#062016;font-weight:900;padding:12px 17px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;border:1px solid var(--line);color:var(--mint)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.hidden{display:none!important}.status{padding:12px;border-radius:10px;background:#071b16;border:1px solid var(--line);margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.ok{color:var(--mint)}.err{color:var(--red)}.warning{border-color:#8a6b2b;background:#3b2d132b;color:#f3d99d}.small{font-size:12px;color:var(--muted)}.url{overflow-wrap:anywhere;color:var(--mint)}
-</style></head><body><main class="wrap">
-<header class="head"><div class="brand">HAAT<span> APPS</span> <span style="color:var(--text);font-size:14px">ADMIN</span></div><span class="pill">Private dashboard</span></header>
-<section class="card" id="loginCard"><h2>Admin Login</h2><p class="muted">তোমার GitHub Fine-grained Personal Access Token দিয়ে এই ড্যাশবোর্ডে প্রবেশ করো। Token শুধু এই পেজের বর্তমান session-এ থাকবে; কোথাও save করা হবে না।</p>
-<label for="token">GitHub Token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
-<div class="row"><button id="loginBtn" onclick="login()">Connect GitHub</button></div>
-<p class="small">Token তৈরি করার সময় শুধু <b>mushfiqrohim85-wq/haat-apps</b> repository নির্বাচন করবে এবং Contents: Read and write permission দেবে। মেয়াদ কম রাখবে। Token কাউকে পাঠাবে না।</p><div id="loginStatus" class="status hidden"></div>
+:root{--bg:#071b16;--panel:#102820;--panel2:#14352b;--green:#20c779;--mint:#9af0c7;--text:#f2fff8;--muted:#a9c5b7;--line:#285243}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#174b37 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+.wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff18}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:var(--green)}.nav a{color:var(--mint);text-decoration:none;font-weight:700}
+.hero{padding:66px 0 44px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:13px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:620px}
+.hero-art{min-height:220px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#164b37,#0d261e);display:grid;place-items:center;font-size:90px;box-shadow:0 25px 70px #0005}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;padding:12px 20px;border-radius:13px;background:var(--green);color:#062016;text-decoration:none;font-weight:900}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--mint)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 18px}.section-head h2{font-size:28px;margin:0}.section-head p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.app{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;min-height:245px;transition:.2s}.app:hover{transform:translateY(-4px);border-color:var(--green)}
+.app-top{display:flex;align-items:center;gap:13px}.icon{width:54px;height:54px;border-radius:16px;background:#ffffff12;display:grid;place-items:center;font-size:29px}.app h3{margin:0;font-size:18px}.tag{font-size:11px;color:var(--mint);margin-top:4px}.app p{color:var(--muted);line-height:1.6;font-size:14px;flex:1}.download{display:flex;align-items:center;justify-content:center;text-align:center;padding:11px;border-radius:11px;background:#ffffff0c;border:1px solid var(--line);color:var(--mint);font-weight:800;text-decoration:none}.download.ready{background:var(--green);color:#062016;border-color:var(--green)}.download.disabled{opacity:.7;cursor:not-allowed}
+.note{margin:22px 0;padding:16px 18px;border:1px solid #8a6b2b;background:#3b2d132b;border-radius:14px;color:#f3d99d;line-height:1.6;font-size:14px}
+footer{margin-top:55px;border-top:1px solid #ffffff18;padding:25px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:150px;font-size:65px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:43px}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand">HAAT<span> APPS</span></div><a href="#apps">Explore Apps ↓</a></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">OFFICIAL ANDROID APP COLLECTION</div>
+ <h1>Apps for your<br><span>everyday world.</span></h1>
+ <p>HAAT-এর তৈরি Android অ্যাপগুলো এক জায়গায় খুঁজে নাও। প্রতিটি অ্যাপের বিস্তারিত দেখো এবং APK প্রকাশিত হলে এখান থেকেই ডাউনলোড করো।</p>
+ <div class="actions"><a class="btn" href="#apps">সব অ্যাপ দেখুন</a><a class="btn secondary" href="#about">About HAAT APPS</a></div></div>
+ <div class="hero-art" aria-label="App collection">📱✨</div>
 </section>
-<section class="card hidden" id="dashboard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Publish APK</h2><button class="secondary" onclick="logout()">Logout</button></div><p class="muted">এখান থেকে APK GitHub Releases-এ Upload হবে।</p>
-<label for="appName">App Name</label><input id="appName" placeholder="যেমন: Connect Social">
-<label for="version">Version</label><input id="version" placeholder="যেমন: 1.0.1">
-<label for="tag">Release Tag</label><input id="tag" placeholder="যেমন: connect-social-v1.0.1">
-<label for="description">Release Description</label><textarea id="description" placeholder="এই ভার্সনের নতুন ফিচার ও পরিবর্তন লিখো"></textarea>
-<label for="apk">APK File</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
-<p class="small">প্রতিটি App + Version-এর জন্য আলাদা Tag ব্যবহার করো। APK 2 GB-এর কম হতে হবে। Upload চলাকালে পেজ বন্ধ করবে না।</p>
-<div class="row"><button id="publishBtn" onclick="publish()">Upload & Publish Release</button></div><div id="publishStatus" class="status hidden"></div>
+<section id="apps">
+ <div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>All Apps</h2></div><p>এক জায়গায় তোমার সব অ্যাপ</p></div>
+ <div class="grid" id="appGrid"></div>
+ <div class="note">ডাউনলোডের অবস্থা: Connect Social-এর APK GitHub Releases থেকে ডাউনলোড হবে। অন্য যেসব অ্যাপের APK এখনো <b>downloads</b> ফোল্ডারে যোগ করা হয়নি, সেগুলোর বাটনে “Coming Soon” দেখাবে।</div>
 </section>
-<section class="card warning"><b>নিরাপত্তা</b><p class="muted" style="color:inherit;margin-bottom:0">এটি GitHub Token-ভিত্তিক Admin Access, আলাদা username/password নয়। Token এই পেজে টাইপ করলেও browser-এর মধ্যে ব্যবহৃত হয়। অচেনা ডিভাইসে ব্যবহার করবে না; কাজ শেষে Logout করবে। GitHub Token কখনো HTML ফাইলে বসাবে না বা কারও সঙ্গে শেয়ার করবে না।</p></section>
-<div class="small" style="text-align:center;margin:25px 0">HAAT APPS Admin · GitHub Releases</div></main>
+<section id="about" style="padding-top:12px"><div class="section-head"><div><div class="eyebrow">ABOUT</div><h2>HAAT APPS</h2></div></div><p style="color:var(--muted);line-height:1.8">একটি কেন্দ্রীয় অ্যাপ ওয়েবসাইট, যেখানে HAAT-এর Android অ্যাপগুলোর পরিচিতি ও ডাউনলোড লিংক থাকবে।</p></section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> HAAT APPS</span><span>Made for Android · Bangladesh</span></footer>
 <script>
-const OWNER='mushfiqrohim85-wq', REPO='haat-apps';let ghToken='';
-function show(id,msg,kind=''){const el=document.getElementById(id);el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')}
-async function api(path,options={}){const r=await fetch('https://api.github.com'+path,{...options,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken,'X-GitHub-Api-Version':'2022-11-28',...(options.headers||{})}});let data={};try{data=await r.json()}catch(e){}if(!r.ok)throw new Error(data.message||('GitHub API error '+r.status));return data}
-async function login(){const btn=document.getElementById('loginBtn');const t=document.getElementById('token').value.trim();if(!t){show('loginStatus','Token দাও।','err');return}btn.disabled=true;try{ghToken=t;const repo=await api('/repos/'+OWNER+'/'+REPO);if(!repo.permissions||!repo.permissions.push)throw new Error('এই Token-এর repository write permission নেই।');document.getElementById('loginCard').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('token').value='';}catch(e){ghToken='';show('loginStatus','Login হয়নি: '+e.message,'err')}finally{btn.disabled=false}}
-function logout(){ghToken='';document.getElementById('dashboard').classList.add('hidden');document.getElementById('loginCard').classList.remove('hidden');document.getElementById('token').value='';document.getElementById('publishStatus').classList.add('hidden')}
-function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-async function publish(){const btn=document.getElementById('publishBtn');const name=document.getElementById('appName').value.trim(),version=document.getElementById('version').value.trim(),tag=document.getElementById('tag').value.trim(),body=document.getElementById('description').value.trim(),file=document.getElementById('apk').files[0];if(!name||!version||!tag||!file){show('publishStatus','App Name, Version, Release Tag এবং APK File পূরণ করো।','err');return}if(!file.name.toLowerCase().endsWith('.apk')){show('publishStatus','শুধু APK ফাইল Upload করা যাবে।','err');return}if(file.size>=2*1024*1024*1024){show('publishStatus','APK ফাইল 2 GB-এর কম হতে হবে।','err');return}btn.disabled=true;show('publishStatus','GitHub-এ Release তৈরি হচ্ছে…');try{const base='/repos/'+OWNER+'/'+REPO;let release;try{release=await api(base+'/releases/tags/'+encodeURIComponent(tag))}catch(e){if(!String(e.message).includes('Not Found'))throw e;release=await api(base+'/releases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag_name:tag,name:name+' v'+version,body:body||name+' v'+version,draft:false,prerelease:false})})}
-const old=await api(base+'/releases/'+release.id+'/assets');const existing=old.find(a=>a.name===file.name);if(existing)await api(base+'/releases/assets/'+existing.id,{method:'DELETE'});
-show('publishStatus','APK Upload হচ্ছে… বড় ফাইল হলে সময় লাগতে পারে।');const uploadUrl=release.upload_url.split('{')[0]+'?name='+encodeURIComponent(file.name);const res=await fetch(uploadUrl,{method:'POST',headers:{'Authorization':'Bearer '+ghToken,'Accept':'application/vnd.github+json','Content-Type':'application/vnd.android.package-archive','X-GitHub-Api-Version':'2022-11-28'},body:file});let asset={};try{asset=await res.json()}catch(e){}if(!res.ok)throw new Error(asset.message||'APK upload failed '+res.status);const download='https://github.com/'+OWNER+'/'+REPO+'/releases/download/'+encodeURIComponent(tag)+'/'+encodeURIComponent(file.name);show('publishStatus','প্রকাশ সফল হয়েছে!\n\nApp: '+name+'\nVersion: '+version+'\nAPK: '+file.name+'\nDownload URL:\n'+download+'\n\nএই URL কপি করে ওয়েবসাইটের সংশ্লিষ্ট Download Button-এ বসাও।','ok');}catch(e){show('publishStatus','Publish হয়নি: '+e.message,'err')}finally{btn.disabled=false}}
-</script></body></html>
+const apps = [
+ {name:"Haat AI Assistant",icon:"🎙️",type:"AI · Voice Assistant",desc:"বাংলা ও English voice command দিয়ে ফোনের বিভিন্ন কাজ নিয়ন্ত্রণের ব্যক্তিগত সহকারী।",file:"haat-ai-assistant.apk"},
+ {name:"Connect Social",icon:"🌐",type:"Social · Community",desc:"প্রোফাইল, বন্ধু, মেসেজ, কল এবং পোস্টের জন্য সোশ্যাল প্ল্যাটফর্ম।",downloadUrl:"https://github.com/mushfiqrohim85-wq/haat-apps/releases/download/Connect%2CCommunity%2CChat/connect-release-signed.apk"},
+ {name:"HaatBazar Customer",icon:"🛒",type:"Shopping · Marketplace",desc:"অনলাইনে পণ্য দেখা ও অর্ডার করার HaatBazar অ্যাপ।",file:"haatbazar-customer.apk"},
+ {name:"HaatBazar Delivery",icon:"🛵",type:"Delivery · Rider",desc:"ডেলিভারি রাইডারদের অর্ডার, ডেলিভারি ও আয়ের ব্যবস্থাপনা।",file:"haatbazar-delivery.apk"},
+ {name:"BrainBloom Kids",icon:"🧠",type:"Kids · Learning",desc:"৬–৮ বছর বয়সী শিশুদের জন্য বাংলা ও English-এর offline learning games।",file:"brainbloom-kids.apk"},
+ {name:"Premium Keyboard",icon:"⌨️",type:"Tools · Keyboard",desc:"বাংলা ও English typing, themes, sound এবং voice input-সহ কিবোর্ড।",file:"premium-keyboard.apk"}
+];
+const grid=document.getElementById("appGrid");
+apps.forEach(app=>{
+ const card=document.createElement("article"); card.className="app";
+ const top=document.createElement("div"); top.className="app-top";
+ const ico=document.createElement("div"); ico.className="icon"; ico.textContent=app.icon;
+ const info=document.createElement("div"); const h=document.createElement("h3"); h.textContent=app.name;
+ const tag=document.createElement("div"); tag.className="tag"; tag.textContent=app.type;
+ info.append(h,tag); top.append(ico,info);
+ const desc=document.createElement("p"); desc.textContent=app.desc;
+ const link=document.createElement("a"); link.className="download disabled"; link.textContent="Checking APK…";
+ link.setAttribute("aria-label","Download "+app.name);
+ if(app.downloadUrl){
+   link.href=app.downloadUrl; link.className="download ready"; link.textContent="⬇ Download APK";
+   link.target="_blank"; link.rel="noopener noreferrer";
+ }else{
+   const localUrl="downloads/"+app.file;
+   link.href=localUrl;
+   fetch(localUrl,{method:"HEAD"}).then(r=>{if(r.ok){link.className="download ready";link.textContent="⬇ Download APK";link.setAttribute("download",app.file)}else{link.removeAttribute("href");link.textContent="Coming Soon"}}).catch(()=>{link.removeAttribute("href");link.textContent="Coming Soon"});
+ }
+ card.append(top,desc,link);grid.append(card);
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>

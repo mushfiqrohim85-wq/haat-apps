@@ -17,8 +17,8 @@
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;padding:12px 20px;border-radius:13px;background:var(--green);color:#062016;text-decoration:none;font-weight:900}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--mint)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 18px}.section-head h2{font-size:28px;margin:0}.section-head p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.app{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;min-height:245px;transition:.2s}.app:hover{transform:translateY(-4px);border-color:var(--green)}
-.app-top{display:flex;align-items:center;gap:13px}.icon{width:54px;height:54px;border-radius:16px;background:#ffffff12;display:grid;place-items:center;font-size:29px}.app h3{margin:0;font-size:18px}.tag{font-size:11px;color:var(--mint);margin-top:4px}.app p{color:var(--muted);line-height:1.6;font-size:14px;flex:1}.download{display:flex;align-items:center;justify-content:center;text-align:center;padding:11px;border-radius:11px;background:#ffffff0c;border:1px solid var(--line);color:var(--mint);font-weight:800;text-decoration:none}.download.ready{background:var(--green);color:#062016;border-color:var(--green)}.download.disabled{opacity:.7;cursor:not-allowed}
-.note{margin:22px 0;padding:16px 18px;border:1px solid #8a6b2b;background:#3b2d132b;border-radius:14px;color:#f3d99d;line-height:1.6;font-size:14px}
+.app-top{display:flex;align-items:center;gap:13px}.icon{width:54px;height:54px;border-radius:16px;background:#ffffff12;display:grid;place-items:center;font-size:29px}.app h3{margin:0;font-size:18px}.tag{font-size:11px;color:var(--mint);margin-top:4px}.app p{color:var(--muted);line-height:1.6;font-size:14px;flex:1}.download{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px;border-radius:11px;background:#ffffff0c;border:1px solid var(--line);color:var(--mint);font-weight:800;text-decoration:none}.download.ready{background:var(--green);color:#062016;border-color:var(--green)}.download.disabled{opacity:.7;cursor:not-allowed}
+.release-meta{font-size:12px;color:var(--mint);margin:2px 0 10px;line-height:1.6}.release-notes{font-size:13px;color:var(--muted);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px;max-height:145px;overflow:auto}.release-actions{display:grid;gap:8px;margin-top:auto}.release-actions .download{width:100%}.note{margin:22px 0;padding:16px 18px;border:1px solid #8a6b2b;background:#3b2d132b;border-radius:14px;color:#f3d99d;line-height:1.6;font-size:14px}
 footer{margin-top:55px;border-top:1px solid #ffffff18;padding:25px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:150px;font-size:65px}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:43px}}
@@ -37,41 +37,152 @@ footer{margin-top:55px;border-top:1px solid #ffffff18;padding:25px 0;color:var(-
 <section id="apps">
  <div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>All Apps</h2></div><p>এক জায়গায় তোমার সব অ্যাপ</p></div>
  <div class="grid" id="appGrid"></div>
- <div class="note">ডাউনলোডের অবস্থা: Connect Social-এর APK GitHub Releases থেকে ডাউনলোড হবে। অন্য যেসব অ্যাপের APK এখনো <b>downloads</b> ফোল্ডারে যোগ করা হয়নি, সেগুলোর বাটনে “Coming Soon” দেখাবে।</div>
+ <div class="note">HAATBAZAR-এর সর্বশেষ GitHub Release এই পেজে স্বয়ংক্রিয়ভাবে দেখানো হবে। Release-এ APK থাকলে APK Download, আর APK না থাকলে Source Code ZIP ডাউনলোডের অপশন দেখাবে। অন্য অ্যাপগুলোর APK <b>downloads</b> ফোল্ডারে যোগ করলে তাদের Download বাটন চালু হবে।</div>
 </section>
 <section id="about" style="padding-top:12px"><div class="section-head"><div><div class="eyebrow">ABOUT</div><h2>HAAT APPS</h2></div></div><p style="color:var(--muted);line-height:1.8">একটি কেন্দ্রীয় অ্যাপ ওয়েবসাইট, যেখানে HAAT-এর Android অ্যাপগুলোর পরিচিতি ও ডাউনলোড লিংক থাকবে।</p></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> HAAT APPS</span><span>Made for Android · Bangladesh</span></footer>
 <script>
+"use strict";
+
+const GITHUB_OWNER = "mushfiqrohim85-wq";
+const GITHUB_REPO = "haat-apps";
+
 const apps = [
  {name:"Haat AI Assistant",icon:"🎙️",type:"AI · Voice Assistant",desc:"বাংলা ও English voice command দিয়ে ফোনের বিভিন্ন কাজ নিয়ন্ত্রণের ব্যক্তিগত সহকারী।",file:"haat-ai-assistant.apk"},
  {name:"Connect Social",icon:"🌐",type:"Social · Community",desc:"প্রোফাইল, বন্ধু, মেসেজ, কল এবং পোস্টের জন্য সোশ্যাল প্ল্যাটফর্ম।",downloadUrl:"https://github.com/mushfiqrohim85-wq/haat-apps/releases/download/Connect%2CCommunity%2CChat/connect-release-signed.apk"},
- {name:"HaatBazar Customer",icon:"🛒",type:"Shopping · Marketplace",desc:"অনলাইনে পণ্য দেখা ও অর্ডার করার HaatBazar অ্যাপ।",file:"haatbazar-customer.apk"},
+ {name:"HaatBazar",icon:"🛒",type:"Shopping · Marketplace",desc:"কেনাকাটা, পণ্য বিক্রি এবং অনলাইন ব্যবসার ডিজিটাল হাটবাজার।",githubLatestRelease:true},
+ {name:"HaatBazar Customer",icon:"🛍️",type:"Shopping · Marketplace",desc:"অনলাইনে পণ্য দেখা ও অর্ডার করার HaatBazar অ্যাপ।",file:"haatbazar-customer.apk"},
  {name:"HaatBazar Delivery",icon:"🛵",type:"Delivery · Rider",desc:"ডেলিভারি রাইডারদের অর্ডার, ডেলিভারি ও আয়ের ব্যবস্থাপনা।",file:"haatbazar-delivery.apk"},
  {name:"BrainBloom Kids",icon:"🧠",type:"Kids · Learning",desc:"৬–৮ বছর বয়সী শিশুদের জন্য বাংলা ও English-এর offline learning games।",file:"brainbloom-kids.apk"},
  {name:"Premium Keyboard",icon:"⌨️",type:"Tools · Keyboard",desc:"বাংলা ও English typing, themes, sound এবং voice input-সহ কিবোর্ড।",file:"premium-keyboard.apk"}
 ];
-const grid=document.getElementById("appGrid");
-apps.forEach(app=>{
- const card=document.createElement("article"); card.className="app";
- const top=document.createElement("div"); top.className="app-top";
- const ico=document.createElement("div"); ico.className="icon"; ico.textContent=app.icon;
- const info=document.createElement("div"); const h=document.createElement("h3"); h.textContent=app.name;
- const tag=document.createElement("div"); tag.className="tag"; tag.textContent=app.type;
- info.append(h,tag); top.append(ico,info);
- const desc=document.createElement("p"); desc.textContent=app.desc;
- const link=document.createElement("a"); link.className="download disabled"; link.textContent="Checking APK…";
- link.setAttribute("aria-label","Download "+app.name);
- if(app.downloadUrl){
-   link.href=app.downloadUrl; link.className="download ready"; link.textContent="⬇ Download APK";
-   link.target="_blank"; link.rel="noopener noreferrer";
- }else{
-   const localUrl="downloads/"+app.file;
-   link.href=localUrl;
-   fetch(localUrl,{method:"HEAD"}).then(r=>{if(r.ok){link.className="download ready";link.textContent="⬇ Download APK";link.setAttribute("download",app.file)}else{link.removeAttribute("href");link.textContent="Coming Soon"}}).catch(()=>{link.removeAttribute("href");link.textContent="Coming Soon"});
+
+const grid = document.getElementById("appGrid");
+
+function makeLink(url, label, primary = false) {
+ const a = document.createElement("a");
+ a.className = "download" + (primary ? " ready" : "");
+ a.href = url;
+ a.textContent = label;
+ a.target = "_blank";
+ a.rel = "noopener noreferrer";
+ return a;
+}
+
+function renderRegularApp(app) {
+ const card = document.createElement("article"); card.className = "app";
+ const top = document.createElement("div"); top.className = "app-top";
+ const ico = document.createElement("div"); ico.className = "icon"; ico.textContent = app.icon;
+ const info = document.createElement("div");
+ const h = document.createElement("h3"); h.textContent = app.name;
+ const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = app.type;
+ info.append(h, tag); top.append(ico, info);
+ const desc = document.createElement("p"); desc.textContent = app.desc;
+ const link = document.createElement("a"); link.className = "download disabled"; link.textContent = "Checking APK…";
+ link.setAttribute("aria-label", "Download " + app.name);
+
+ if (app.downloadUrl) {
+   link.href = app.downloadUrl; link.className = "download ready"; link.textContent = "⬇ Download APK";
+   link.target = "_blank"; link.rel = "noopener noreferrer";
+ } else {
+   const localUrl = "downloads/" + app.file;
+   link.href = localUrl;
+   fetch(localUrl, {method:"HEAD"}).then(r => {
+     if (r.ok) { link.className = "download ready"; link.textContent = "⬇ Download APK"; link.setAttribute("download", app.file); }
+     else { link.removeAttribute("href"); link.textContent = "Coming Soon"; }
+   }).catch(() => { link.removeAttribute("href"); link.textContent = "Coming Soon"; });
  }
- card.append(top,desc,link);grid.append(card);
+ card.append(top, desc, link); grid.append(card);
+}
+
+function renderHaatBazarCard() {
+ const app = apps.find(x => x.githubLatestRelease);
+ const card = document.createElement("article"); card.className = "app";
+ const top = document.createElement("div"); top.className = "app-top";
+ const ico = document.createElement("div"); ico.className = "icon"; ico.textContent = app.icon;
+ const info = document.createElement("div");
+ const h = document.createElement("h3"); h.textContent = app.name;
+ const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = app.type;
+ info.append(h, tag); top.append(ico, info);
+ const desc = document.createElement("p"); desc.textContent = app.desc;
+ const meta = document.createElement("div"); meta.className = "release-meta"; meta.textContent = "সর্বশেষ Release খোঁজা হচ্ছে…";
+ const notes = document.createElement("p"); notes.className = "release-notes"; notes.textContent = "";
+ const actions = document.createElement("div"); actions.className = "release-actions";
+ const primary = document.createElement("a"); primary.className = "download disabled"; primary.textContent = "Checking Latest Release…";
+ primary.setAttribute("aria-label", "Download latest HaatBazar release");
+ actions.append(primary);
+ card.append(top, desc, meta, notes, actions);
+ grid.append(card);
+
+ loadLatestHaatBazarRelease({meta, notes, actions, primary});
+}
+
+async function loadLatestHaatBazarRelease(ui) {
+ const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+ try {
+   const response = await fetch(apiUrl, {
+     headers: {"Accept":"application/vnd.github+json"}
+   });
+   if (!response.ok) {
+     if (response.status === 404) throw new Error("এখনো কোনো published release পাওয়া যায়নি।");
+     throw new Error("GitHub API response: " + response.status);
+   }
+   const release = await response.json();
+   const tag = release.tag_name || "Latest";
+   const title = release.name || tag;
+   const date = release.published_at ? new Date(release.published_at).toLocaleDateString("bn-BD", {year:"numeric",month:"long",day:"numeric"}) : "";
+   ui.meta.textContent = `Latest: ${title} · Version/Tag: ${tag}` + (date ? ` · প্রকাশ: ${date}` : "");
+
+   const body = (release.body || "এই Release-এর জন্য কোনো Release Notes দেওয়া হয়নি.").trim();
+   ui.notes.textContent = body.length > 700 ? body.slice(0,700) + "…" : body;
+
+   const assets = Array.isArray(release.assets) ? release.assets : [];
+   const apk = assets.find(a => /\.apk$/i.test(a.name || ""));
+   const zip = assets.find(a => /\.zip$/i.test(a.name || ""));
+   const releasePage = release.html_url || `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+   const sourceZip = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/archive/refs/tags/${encodeURIComponent(tag)}.zip`;
+
+   ui.primary.className = "download ready";
+   if (apk && apk.browser_download_url) {
+     ui.primary.href = apk.browser_download_url;
+     ui.primary.textContent = "⬇ Download Latest APK";
+     ui.primary.setAttribute("download", apk.name);
+   } else {
+     ui.primary.href = zip ? zip.browser_download_url : sourceZip;
+     ui.primary.textContent = "⬇ Download Source Code ZIP";
+     ui.meta.textContent += " · APK এখনো Release-এ যোগ করা হয়নি";
+   }
+   ui.primary.target = "_blank";
+   ui.primary.rel = "noopener noreferrer";
+
+   if (apk && apk.browser_download_url) {
+     const sourceLink = makeLink(zip && zip.browser_download_url ? zip.browser_download_url : sourceZip, "Download Source Code ZIP");
+     const releaseLink = makeLink(releasePage, "View GitHub Release");
+     actionsAppend(ui.actions, sourceLink, releaseLink);
+   } else {
+     const releaseLink = makeLink(releasePage, "View Release Notes on GitHub");
+     actionsAppend(ui.actions, releaseLink);
+   }
+ } catch (error) {
+   ui.meta.textContent = "Latest Release লোড করা যায়নি: " + error.message;
+   ui.notes.textContent = "ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা GitHub Release পেজ দেখুন।";
+   ui.primary.className = "download ready";
+   ui.primary.href = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+   ui.primary.textContent = "Open GitHub Releases";
+   ui.primary.target = "_blank";
+   ui.primary.rel = "noopener noreferrer";
+ }
+}
+
+function actionsAppend(parent, ...nodes) { nodes.forEach(node => parent.append(node)); }
+
+apps.forEach(app => {
+ if (app.githubLatestRelease) renderHaatBazarCard();
+ else renderRegularApp(app);
 });
-document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-</body></html>
+</body>
+</html>

@@ -1,36 +1,350 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b16">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b16">
 <title>HAAT APPS | Admin Dashboard</title>
 <style>
-:root{--bg:#071b16;--panel:#102820;--panel2:#14352b;--green:#20c779;--mint:#9af0c7;--text:#f2fff8;--muted:#a9c5b7;--line:#285243;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#174b37 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}.wrap{width:min(760px,92%);margin:35px auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;font-size:22px}.brand span{color:var(--green)}.pill{font-size:12px;color:var(--mint);border:1px solid var(--line);padding:6px 10px;border-radius:30px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;margin:15px 0}.card h2{margin:0 0 8px;font-size:21px}.muted{color:var(--muted);font-size:14px;line-height:1.65}label{display:block;font-size:13px;color:var(--mint);font-weight:700;margin:15px 0 7px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071b16;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--green)}textarea{min-height:90px;resize:vertical}button,.btn{border:0;border-radius:11px;background:var(--green);color:#062016;font-weight:900;padding:12px 17px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;border:1px solid var(--line);color:var(--mint)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.hidden{display:none!important}.status{padding:12px;border-radius:10px;background:#071b16;border:1px solid var(--line);margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.ok{color:var(--mint)}.err{color:var(--red)}.warning{border-color:#8a6b2b;background:#3b2d132b;color:#f3d99d}.small{font-size:12px;color:var(--muted)}.url{overflow-wrap:anywhere;color:var(--mint)}
-</style></head><body><main class="wrap">
-<header class="head"><div class="brand">HAAT<span> APPS</span> <span style="color:var(--text);font-size:14px">ADMIN</span></div><span class="pill">Private dashboard</span></header>
-<section class="card" id="loginCard"><h2>Admin Login</h2><p class="muted">তোমার GitHub Fine-grained Personal Access Token দিয়ে এই ড্যাশবোর্ডে প্রবেশ করো। Token শুধু এই পেজের বর্তমান session-এ থাকবে; কোথাও save করা হবে না।</p>
-<label for="token">GitHub Token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
-<div class="row"><button id="loginBtn" onclick="login()">Connect GitHub</button></div>
-<p class="small">Token তৈরি করার সময় শুধু <b>mushfiqrohim85-wq/haat-apps</b> repository নির্বাচন করবে এবং Contents: Read and write permission দেবে। মেয়াদ কম রাখবে। Token কাউকে পাঠাবে না।</p><div id="loginStatus" class="status hidden"></div>
+:root{--bg:#071b16;--panel:#102820;--panel2:#14352b;--green:#20c779;--mint:#9af0c7;--text:#f2fff8;--muted:#a9c5b7;--line:#285243;--red:#ff7777}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#174b37 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+.wrap{width:min(760px,92%);margin:35px auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{font-weight:900;font-size:22px}.brand span{color:var(--green)}
+.pill{font-size:12px;color:var(--mint);border:1px solid var(--line);padding:6px 10px;border-radius:30px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;margin:15px 0}
+.card h2{margin:0 0 8px;font-size:21px}
+.muted{color:var(--muted);font-size:14px;line-height:1.65}
+label{display:block;font-size:13px;color:var(--mint);font-weight:700;margin:15px 0 7px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071b16;color:var(--text);font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:90px;resize:vertical}
+button,.btn{border:0;border-radius:11px;background:var(--green);color:#062016;font-weight:900;padding:12px 17px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:transparent;border:1px solid var(--line);color:var(--mint)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.hidden{display:none!important}
+.status{padding:12px;border-radius:10px;background:#071b16;border:1px solid var(--line);margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.ok{color:var(--mint)}.err{color:var(--red)}
+.warning{border-color:#8a6b2b;background:#3b2d132b;color:#f3d99d}
+.small{font-size:12px;color:var(--muted)}
+.url{overflow-wrap:anywhere;color:var(--mint)}
+.progress-wrap{height:10px;background:#071b16;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-bar{height:100%;width:0;background:var(--green);transition:width .15s}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head">
+  <div class="brand">HAAT<span> APPS</span> <span style="color:var(--text);font-size:14px">ADMIN</span></div>
+  <span class="pill">Private dashboard</span>
+</header>
+
+<section class="card" id="loginCard">
+  <h2>Admin Login</h2>
+  <p class="muted">তোমার GitHub Fine-grained Personal Access Token দিয়ে এই ড্যাশবোর্ডে প্রবেশ করো। Token শুধু এই পেজের বর্তমান session-এ থাকবে; কোথাও save করা হবে না।</p>
+  <label for="token">GitHub Token</label>
+  <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+  <div class="row"><button id="loginBtn" type="button" onclick="login()">Connect GitHub</button></div>
+  <p class="small">Token তৈরি করার সময় শুধু <b>mushfiqrohim85-wq/haat-apps</b> repository নির্বাচন করবে এবং Contents: Read and write permission দেবে। মেয়াদ কম রাখবে। Token কাউকে পাঠাবে না।</p>
+  <div id="loginStatus" class="status hidden"></div>
 </section>
-<section class="card hidden" id="dashboard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Publish APK</h2><button class="secondary" onclick="logout()">Logout</button></div><p class="muted">এখান থেকে APK GitHub Releases-এ Upload হবে।</p>
-<label for="appName">App Name</label><input id="appName" placeholder="যেমন: Connect Social">
-<label for="version">Version</label><input id="version" placeholder="যেমন: 1.0.1">
-<label for="tag">Release Tag</label><input id="tag" placeholder="যেমন: connect-social-v1.0.1">
-<label for="description">Release Description</label><textarea id="description" placeholder="এই ভার্সনের নতুন ফিচার ও পরিবর্তন লিখো"></textarea>
-<label for="apk">APK File</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
-<p class="small">প্রতিটি App + Version-এর জন্য আলাদা Tag ব্যবহার করো। APK 2 GB-এর কম হতে হবে। Upload চলাকালে পেজ বন্ধ করবে না।</p>
-<div class="row"><button id="publishBtn" onclick="publish()">Upload & Publish Release</button></div><div id="publishStatus" class="status hidden"></div>
+
+<section class="card hidden" id="dashboard">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <h2>Publish APK</h2><button class="secondary" type="button" onclick="logout()">Logout</button>
+  </div>
+  <p class="muted">এখান থেকে APK GitHub Releases-এ Upload হবে।</p>
+
+  <label for="appName">App Name</label>
+  <input id="appName" placeholder="যেমন: Connect Social">
+  <label for="version">Version</label>
+  <input id="version" placeholder="যেমন: 1.0.1">
+  <label for="tag">Release Tag</label>
+  <input id="tag" placeholder="যেমন: connect-social-v1.0.1">
+  <label for="description">Release Description</label>
+  <textarea id="description" placeholder="এই ভার্সনের নতুন ফিচার ও পরিবর্তন লিখো"></textarea>
+  <label for="apk">APK File</label>
+  <input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
+  <p class="small">প্রতিটি App + Version-এর জন্য আলাদা Tag ব্যবহার করো। APK 2 GB-এর কম হতে হবে। Upload চলাকালে পেজ বন্ধ করবে না।</p>
+
+  <div class="row"><button id="publishBtn" type="button" onclick="publish()">Upload &amp; Publish Release</button></div>
+  <div id="publishStatus" class="status hidden"></div>
+  <div id="progressArea" class="hidden">
+    <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+    <div class="progress-meta"><span id="progressText">0%</span><span id="progressBytes"></span></div>
+  </div>
+  <div id="downloadArea" class="row hidden">
+    <a id="downloadLink" class="btn" href="#" target="_blank" rel="noopener">Download published APK</a>
+    <button class="secondary" type="button" onclick="copyDownloadLink()">Copy Download Link</button>
+  </div>
 </section>
-<section class="card warning"><b>নিরাপত্তা</b><p class="muted" style="color:inherit;margin-bottom:0">এটি GitHub Token-ভিত্তিক Admin Access, আলাদা username/password নয়। Token এই পেজে টাইপ করলেও browser-এর মধ্যে ব্যবহৃত হয়। অচেনা ডিভাইসে ব্যবহার করবে না; কাজ শেষে Logout করবে। GitHub Token কখনো HTML ফাইলে বসাবে না বা কারও সঙ্গে শেয়ার করবে না।</p></section>
-<div class="small" style="text-align:center;margin:25px 0">HAAT APPS Admin · GitHub Releases</div></main>
+
+<section class="card warning">
+  <b>নিরাপত্তা</b>
+  <p class="muted" style="color:inherit;margin-bottom:0">এটি GitHub Token-ভিত্তিক Admin Access, আলাদা username/password নয়। Token এই পেজে টাইপ করলে browser-এর মধ্যে ব্যবহৃত হয়। অচেনা ডিভাইসে ব্যবহার করবে না; কাজ শেষে Logout করবে। GitHub Token কখনো HTML ফাইলে বসাবে না বা কারও সঙ্গে শেয়ার করবে না। আরও শক্ত নিরাপত্তার জন্য Token-কে server-side backend-এ রাখা উত্তম।</p>
+</section>
+
+<div class="small" style="text-align:center;margin:25px 0">HAAT APPS Admin · GitHub Releases</div>
+</main>
+
 <script>
-const OWNER='mushfiqrohim85-wq', REPO='haat-apps';let ghToken='';
-function show(id,msg,kind=''){const el=document.getElementById(id);el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')}
-async function api(path,options={}){const r=await fetch('https://api.github.com'+path,{...options,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken,'X-GitHub-Api-Version':'2022-11-28',...(options.headers||{})}});let data={};try{data=await r.json()}catch(e){}if(!r.ok)throw new Error(data.message||('GitHub API error '+r.status));return data}
-async function login(){const btn=document.getElementById('loginBtn');const t=document.getElementById('token').value.trim();if(!t){show('loginStatus','Token দাও।','err');return}btn.disabled=true;try{ghToken=t;const repo=await api('/repos/'+OWNER+'/'+REPO);if(!repo.permissions||!repo.permissions.push)throw new Error('এই Token-এর repository write permission নেই।');document.getElementById('loginCard').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('token').value='';}catch(e){ghToken='';show('loginStatus','Login হয়নি: '+e.message,'err')}finally{btn.disabled=false}}
-function logout(){ghToken='';document.getElementById('dashboard').classList.add('hidden');document.getElementById('loginCard').classList.remove('hidden');document.getElementById('token').value='';document.getElementById('publishStatus').classList.add('hidden')}
-function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-async function publish(){const btn=document.getElementById('publishBtn');const name=document.getElementById('appName').value.trim(),version=document.getElementById('version').value.trim(),tag=document.getElementById('tag').value.trim(),body=document.getElementById('description').value.trim(),file=document.getElementById('apk').files[0];if(!name||!version||!tag||!file){show('publishStatus','App Name, Version, Release Tag এবং APK File পূরণ করো।','err');return}if(!file.name.toLowerCase().endsWith('.apk')){show('publishStatus','শুধু APK ফাইল Upload করা যাবে।','err');return}if(file.size>=2*1024*1024*1024){show('publishStatus','APK ফাইল 2 GB-এর কম হতে হবে।','err');return}btn.disabled=true;show('publishStatus','GitHub-এ Release তৈরি হচ্ছে…');try{const base='/repos/'+OWNER+'/'+REPO;let release;try{release=await api(base+'/releases/tags/'+encodeURIComponent(tag))}catch(e){if(!String(e.message).includes('Not Found'))throw e;release=await api(base+'/releases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag_name:tag,name:name+' v'+version,body:body||name+' v'+version,draft:false,prerelease:false})})}
-const old=await api(base+'/releases/'+release.id+'/assets');const existing=old.find(a=>a.name===file.name);if(existing)await api(base+'/releases/assets/'+existing.id,{method:'DELETE'});
-show('publishStatus','APK Upload হচ্ছে… বড় ফাইল হলে সময় লাগতে পারে।');const uploadUrl=release.upload_url.split('{')[0]+'?name='+encodeURIComponent(file.name);const res=await fetch(uploadUrl,{method:'POST',headers:{'Authorization':'Bearer '+ghToken,'Accept':'application/vnd.github+json','Content-Type':'application/vnd.android.package-archive','X-GitHub-Api-Version':'2022-11-28'},body:file});let asset={};try{asset=await res.json()}catch(e){}if(!res.ok)throw new Error(asset.message||'APK upload failed '+res.status);const download='https://github.com/'+OWNER+'/'+REPO+'/releases/download/'+encodeURIComponent(tag)+'/'+encodeURIComponent(file.name);show('publishStatus','প্রকাশ সফল হয়েছে!\n\nApp: '+name+'\nVersion: '+version+'\nAPK: '+file.name+'\nDownload URL:\n'+download+'\n\nএই URL কপি করে ওয়েবসাইটের সংশ্লিষ্ট Download Button-এ বসাও।','ok');}catch(e){show('publishStatus','Publish হয়নি: '+e.message,'err')}finally{btn.disabled=false}}
-</script></body></html>
+'use strict';
+
+const OWNER = 'mushfiqrohim85-wq';
+const REPO = 'haat-apps';
+const API_VERSION = '2022-11-28';
+let ghToken = '';
+let publishedDownloadUrl = '';
+
+function show(id, msg, kind = '') {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = 'status ' + kind;
+  el.classList.remove('hidden');
+}
+
+function hide(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+async function api(path, options = {}) {
+  let response;
+  try {
+    response = await fetch('https://api.github.com' + path, {
+      ...options,
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + ghToken,
+        'X-GitHub-Api-Version': API_VERSION,
+        ...(options.headers || {})
+      }
+    });
+  } catch (error) {
+    throw new Error('GitHub API-তে সংযোগ করা যায়নি। Internet/CORS/Browser network পরীক্ষা করো। Details: ' + (error.message || 'Network error'));
+  }
+
+  let data = {};
+  try { data = await response.json(); } catch (_) {}
+
+  if (!response.ok) {
+    const message = data.message || ('GitHub API error ' + response.status);
+    throw new Error('HTTP ' + response.status + ': ' + message);
+  }
+  return data;
+}
+
+async function login() {
+  const btn = document.getElementById('loginBtn');
+  const token = document.getElementById('token').value.trim();
+
+  if (!token) {
+    show('loginStatus', 'GitHub Token দাও।', 'err');
+    return;
+  }
+
+  btn.disabled = true;
+  ghToken = token;
+
+  try {
+    const repo = await api('/repos/' + OWNER + '/' + REPO);
+    if (repo.permissions && repo.permissions.push === false) {
+      throw new Error('এই Token-এর repository write permission নেই। Fine-grained Token-এ Contents: Read and write দাও।');
+    }
+
+    document.getElementById('loginCard').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    document.getElementById('token').value = '';
+    hide('loginStatus');
+  } catch (error) {
+    ghToken = '';
+    show('loginStatus', 'Login হয়নি: ' + error.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function logout() {
+  ghToken = '';
+  publishedDownloadUrl = '';
+  document.getElementById('dashboard').classList.add('hidden');
+  document.getElementById('loginCard').classList.remove('hidden');
+  document.getElementById('token').value = '';
+  document.getElementById('apk').value = '';
+  hide('publishStatus');
+  hide('progressArea');
+  hide('downloadArea');
+}
+
+function setProgress(percent, loaded, total) {
+  const safePercent = Math.max(0, Math.min(100, percent));
+  document.getElementById('progressBar').style.width = safePercent + '%';
+  document.getElementById('progressText').textContent = Math.floor(safePercent) + '%';
+  if (Number.isFinite(total) && total > 0) {
+    document.getElementById('progressBytes').textContent =
+      formatBytes(loaded) + ' / ' + formatBytes(total);
+  } else {
+    document.getElementById('progressBytes').textContent = formatBytes(loaded);
+  }
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  return (bytes / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 1) + ' ' + units[index];
+}
+
+function uploadAsset(uploadUrl, file) {
+  return new Promise((resolve, reject) => {
+    const separator = uploadUrl.includes('?') ? '&' : '?';
+    const url = uploadUrl + separator + 'name=' + encodeURIComponent(file.name);
+    const xhr = new XMLHttpRequest();
+
+    xhr.open('POST', url, true);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + ghToken);
+    xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+    xhr.setRequestHeader('X-GitHub-Api-Version', API_VERSION);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+
+    xhr.upload.onprogress = event => {
+      if (event.lengthComputable) {
+        setProgress((event.loaded / event.total) * 100, event.loaded, event.total);
+      } else {
+        setProgress(0, event.loaded, file.size);
+      }
+    };
+
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText || '{}'); } catch (_) {}
+
+      if (xhr.status >= 200 && xhr.status < 300) {
+        setProgress(100, file.size, file.size);
+        resolve(data);
+      } else {
+        const detail = data.message || xhr.statusText || 'Upload request failed';
+        reject(new Error('Upload HTTP ' + xhr.status + ': ' + detail));
+      }
+    };
+
+    xhr.onerror = () => reject(new Error(
+      'Upload network/CORS error (HTTP status 0)। Internet সংযোগ, browser এবং GitHub uploads endpoint পরীক্ষা করো।'
+    ));
+    xhr.onabort = () => reject(new Error('Upload বাতিল হয়েছে।'));
+    xhr.ontimeout = () => reject(new Error('Upload timeout হয়েছে। পেজ খোলা রেখে আবার চেষ্টা করো।'));
+
+    // Large APK upload may take a long time; no fixed timeout is set.
+    xhr.send(file);
+  });
+}
+
+async function publish() {
+  const btn = document.getElementById('publishBtn');
+  const name = document.getElementById('appName').value.trim();
+  const version = document.getElementById('version').value.trim();
+  const tag = document.getElementById('tag').value.trim();
+  const description = document.getElementById('description').value.trim();
+  const file = document.getElementById('apk').files[0];
+
+  if (!ghToken) {
+    show('publishStatus', 'Session শেষ হয়েছে। আবার GitHub Login করো।', 'err');
+    return;
+  }
+  if (!name || !version || !tag || !file) {
+    show('publishStatus', 'App Name, Version, Release Tag এবং APK File পূরণ করো।', 'err');
+    return;
+  }
+  if (!file.name.toLowerCase().endsWith('.apk')) {
+    show('publishStatus', 'শুধু .apk ফাইল Upload করা যাবে।', 'err');
+    return;
+  }
+  if (file.size === 0) {
+    show('publishStatus', 'নির্বাচিত APK ফাইলটি খালি। অন্য APK নির্বাচন করো।', 'err');
+    return;
+  }
+  if (file.size >= 2 * 1024 * 1024 * 1024) {
+    show('publishStatus', 'APK ফাইল 2 GB-এর কম হতে হবে।', 'err');
+    return;
+  }
+
+  btn.disabled = true;
+  publishedDownloadUrl = '';
+  hide('downloadArea');
+  document.getElementById('progressArea').classList.remove('hidden');
+  setProgress(0, 0, file.size);
+  show('publishStatus', 'GitHub Release যাচাই হচ্ছে…');
+
+  try {
+    const base = '/repos/' + OWNER + '/' + REPO;
+    let release;
+
+    try {
+      release = await api(base + '/releases/tags/' + encodeURIComponent(tag));
+      show('publishStatus', 'আগের Release পাওয়া গেছে। APK Asset প্রস্তুত হচ্ছে…');
+    } catch (error) {
+      if (!String(error.message).startsWith('HTTP 404:')) throw error;
+
+      show('publishStatus', 'নতুন GitHub Release তৈরি হচ্ছে…');
+      release = await api(base + '/releases', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tag_name: tag,
+          name: name + ' v' + version,
+          body: description || (name + ' v' + version),
+          draft: false,
+          prerelease: false
+        })
+      });
+    }
+
+    const assets = await api(base + '/releases/' + release.id + '/assets');
+    const existing = assets.find(asset => asset.name === file.name);
+
+    if (existing) {
+      show('publishStatus', 'একই নামের পুরোনো APK মুছে নতুন APK-এর জায়গা তৈরি হচ্ছে…');
+      await api(base + '/releases/assets/' + existing.id, { method: 'DELETE' });
+    }
+
+    show('publishStatus', 'APK Upload হচ্ছে… Upload চলাকালে পেজ বন্ধ করবে না।');
+    const uploadBase = release.upload_url.split('{')[0];
+    const asset = await uploadAsset(uploadBase, file);
+
+    publishedDownloadUrl = asset.browser_download_url ||
+      ('https://github.com/' + OWNER + '/' + REPO + '/releases/download/' +
+       encodeURIComponent(tag) + '/' + encodeURIComponent(file.name));
+
+    show(
+      'publishStatus',
+      'প্রকাশ সফল হয়েছে!\n\nApp: ' + name +
+      '\nVersion: ' + version +
+      '\nAPK: ' + file.name +
+      '\nSize: ' + formatBytes(file.size) +
+      '\n\nনিচের Download APK বাটনে চাপ দিয়ে যাচাই করো।',
+      'ok'
+    );
+
+    document.getElementById('downloadLink').href = publishedDownloadUrl;
+    document.getElementById('downloadArea').classList.remove('hidden');
+  } catch (error) {
+    show('publishStatus', 'Publish হয়নি:\n' + error.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function copyDownloadLink() {
+  if (!publishedDownloadUrl) return;
+  try {
+    await navigator.clipboard.writeText(publishedDownloadUrl);
+    show('publishStatus', 'Download Link কপি হয়েছে:\n' + publishedDownloadUrl, 'ok');
+  } catch (_) {
+    show('publishStatus', 'লিংক কপি করা যায়নি। নিচের Download APK বাটন থেকে লিংক খুলে কপি করো:\n' + publishedDownloadUrl, 'err');
+  }
+}
+</script>
+</body>
+</html>

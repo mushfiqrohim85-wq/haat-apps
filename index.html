@@ -37,7 +37,7 @@ footer{margin-top:55px;border-top:1px solid #ffffff18;padding:25px 0;color:var(-
 <section id="apps">
  <div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>All Apps</h2></div><p>এক জায়গায় তোমার সব অ্যাপ</p></div>
  <div class="grid" id="appGrid"></div>
- <div class="note">ডাউনলোডের অবস্থা: যেসব অ্যাপের APK এখনো এই ওয়েবসাইটের <b>downloads</b> ফোল্ডারে যোগ করা হয়নি, সেগুলোর বাটনে “Coming Soon” দেখাবে। APK ফাইল যোগ করলেই সংশ্লিষ্ট Download বাটন চালু হবে।</div>
+ <div class="note">ডাউনলোডের অবস্থা: Connect Social-এর APK GitHub Releases থেকে ডাউনলোড হবে। অন্য যেসব অ্যাপের APK এখনো <b>downloads</b> ফোল্ডারে যোগ করা হয়নি, সেগুলোর বাটনে “Coming Soon” দেখাবে।</div>
 </section>
 <section id="about" style="padding-top:12px"><div class="section-head"><div><div class="eyebrow">ABOUT</div><h2>HAAT APPS</h2></div></div><p style="color:var(--muted);line-height:1.8">একটি কেন্দ্রীয় অ্যাপ ওয়েবসাইট, যেখানে HAAT-এর Android অ্যাপগুলোর পরিচিতি ও ডাউনলোড লিংক থাকবে।</p></section>
 </main>
@@ -45,13 +45,11 @@ footer{margin-top:55px;border-top:1px solid #ffffff18;padding:25px 0;color:var(-
 <script>
 const apps = [
  {name:"Haat AI Assistant",icon:"🎙️",type:"AI · Voice Assistant",desc:"বাংলা ও English voice command দিয়ে ফোনের বিভিন্ন কাজ নিয়ন্ত্রণের ব্যক্তিগত সহকারী।",file:"haat-ai-assistant.apk"},
- {name:"Music AI Studio",icon:"🎵",type:"AI · Music Tools",desc:"Music separation ও instrument learning-এর জন্য তৈরি মিউজিক অ্যাপ।",file:"music-ai-studio.apk"},
- {name:"Connect Social",icon:"🌐",type:"Social · Community",desc:"প্রোফাইল, বন্ধু, মেসেজ, কল এবং পোস্টের জন্য সোশ্যাল প্ল্যাটফর্ম।",file:"connect-social.apk"},
+ {name:"Connect Social",icon:"🌐",type:"Social · Community",desc:"প্রোফাইল, বন্ধু, মেসেজ, কল এবং পোস্টের জন্য সোশ্যাল প্ল্যাটফর্ম।",downloadUrl:"https://github.com/mushfiqrohim85-wq/haat-apps/releases/download/Connect%2CCommunity%2CChat/connect-release-signed.apk"},
  {name:"HaatBazar Customer",icon:"🛒",type:"Shopping · Marketplace",desc:"অনলাইনে পণ্য দেখা ও অর্ডার করার HaatBazar অ্যাপ।",file:"haatbazar-customer.apk"},
  {name:"HaatBazar Delivery",icon:"🛵",type:"Delivery · Rider",desc:"ডেলিভারি রাইডারদের অর্ডার, ডেলিভারি ও আয়ের ব্যবস্থাপনা।",file:"haatbazar-delivery.apk"},
  {name:"BrainBloom Kids",icon:"🧠",type:"Kids · Learning",desc:"৬–৮ বছর বয়সী শিশুদের জন্য বাংলা ও English-এর offline learning games।",file:"brainbloom-kids.apk"},
- {name:"Premium Keyboard",icon:"⌨️",type:"Tools · Keyboard",desc:"বাংলা ও English typing, themes, sound এবং voice input-সহ কিবোর্ড।",file:"premium-keyboard.apk"},
- {name:"MotoGP Racing 3D",icon:"🏁",type:"Game · Racing",desc:"3D motorcycle racing game project; Android release প্রস্তুত হলে এখানে পাওয়া যাবে।",file:"motogp-racing-3d.apk"}
+ {name:"Premium Keyboard",icon:"⌨️",type:"Tools · Keyboard",desc:"বাংলা ও English typing, themes, sound এবং voice input-সহ কিবোর্ড।",file:"premium-keyboard.apk"}
 ];
 const grid=document.getElementById("appGrid");
 apps.forEach(app=>{
@@ -63,8 +61,15 @@ apps.forEach(app=>{
  info.append(h,tag); top.append(ico,info);
  const desc=document.createElement("p"); desc.textContent=app.desc;
  const link=document.createElement("a"); link.className="download disabled"; link.textContent="Checking APK…";
- link.href="downloads/"+app.file; link.setAttribute("aria-label","Download "+app.name);
- fetch(link.href,{method:"HEAD"}).then(r=>{if(r.ok){link.className="download ready";link.textContent="⬇ Download APK";link.setAttribute("download",app.file)}else{link.removeAttribute("href");link.textContent="Coming Soon"}}).catch(()=>{link.removeAttribute("href");link.textContent="Coming Soon"});
+ link.setAttribute("aria-label","Download "+app.name);
+ if(app.downloadUrl){
+   link.href=app.downloadUrl; link.className="download ready"; link.textContent="⬇ Download APK";
+   link.target="_blank"; link.rel="noopener noreferrer";
+ }else{
+   const localUrl="downloads/"+app.file;
+   link.href=localUrl;
+   fetch(localUrl,{method:"HEAD"}).then(r=>{if(r.ok){link.className="download ready";link.textContent="⬇ Download APK";link.setAttribute("download",app.file)}else{link.removeAttribute("href");link.textContent="Coming Soon"}}).catch(()=>{link.removeAttribute("href");link.textContent="Coming Soon"});
+ }
  card.append(top,desc,link);grid.append(card);
 });
 document.getElementById("year").textContent=new Date().getFullYear();

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b16">
-<meta name="description" content="HAAT APPS — Android apps by Haat. Explore and download Android apps.">
+<meta name="description" content="HAAT APPS — Official Android Apps by Haat. Download the latest apps.">
 <title>HAAT APPS | Official App Store</title>
 
 <style>
@@ -21,7 +21,11 @@
   --yellow:#ffc857;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body{
   background:var(--bg);
@@ -46,19 +50,34 @@ header{
   flex-wrap:wrap;
 }
 
-.brand{display:flex;align-items:center;gap:11px}
-
-.logo{
-  width:48px;height:48px;
-  border-radius:15px;
-  display:grid;place-items:center;
-  background:var(--green);
-  color:#062015;
-  font-size:25px;font-weight:bold;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
 }
 
-.brand h1{font-size:23px;letter-spacing:1px}
-.brand p{color:var(--mint);font-size:12px;margin-top:4px}
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:var(--green);
+  color:#062015;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.brand h1{
+  font-size:23px;
+  letter-spacing:1px;
+}
+
+.brand p{
+  color:var(--mint);
+  font-size:12px;
+  margin-top:4px;
+}
 
 .header-link{
   color:var(--mint);
@@ -79,8 +98,14 @@ header{
   border-radius:22px;
 }
 
-.hero h2{font-size:30px;margin-bottom:12px}
-.hero h2 span{color:var(--green)}
+.hero h2{
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.hero h2 span{
+  color:var(--green);
+}
 
 .hero p{
   color:var(--muted);
@@ -115,8 +140,14 @@ main{
   gap:10px;
 }
 
-.section-title h2{font-size:21px}
-.section-title span{color:var(--muted);font-size:12px}
+.section-title h2{
+  font-size:21px;
+}
+
+.section-title span{
+  color:var(--muted);
+  font-size:12px;
+}
 
 .app-grid{
   display:grid;
@@ -138,20 +169,36 @@ main{
   transform:translateY(-2px);
 }
 
-.app-top{display:flex;gap:13px;align-items:center}
+.app-top{
+  display:flex;
+  gap:13px;
+  align-items:center;
+}
 
 .app-icon{
-  width:58px;height:58px;
+  width:58px;
+  height:58px;
   flex-shrink:0;
-  display:grid;place-items:center;
+  display:grid;
+  place-items:center;
   background:var(--panel2);
   border-radius:16px;
   font-size:30px;
 }
 
-.app-info{min-width:0}
-.app-info h3{font-size:18px;margin-bottom:6px}
-.app-type{font-size:11px;color:var(--mint)}
+.app-info{
+  min-width:0;
+}
+
+.app-info h3{
+  font-size:18px;
+  margin-bottom:6px;
+}
+
+.app-type{
+  font-size:11px;
+  color:var(--mint);
+}
 
 .app-desc{
   color:var(--muted);
@@ -171,8 +218,15 @@ main{
   color:var(--mint);
 }
 
-.app-status.soon{background:#49391b;color:var(--yellow)}
-.app-status.error{background:#492323;color:#ffaaaa}
+.app-status.soon{
+  background:#49391b;
+  color:var(--yellow);
+}
+
+.app-status.error{
+  background:#492323;
+  color:#ffaaaa;
+}
 
 .app-actions{
   display:grid;
@@ -220,9 +274,12 @@ main{
   font-size:11px;
   margin:0 0 12px;
   overflow-wrap:anywhere;
+  line-height:1.6;
 }
 
-.loading{color:var(--mint)}
+.loading{
+  color:var(--mint);
+}
 
 .about{
   margin-top:35px;
@@ -232,7 +289,10 @@ main{
   border-radius:17px;
 }
 
-.about h2{margin-bottom:12px;font-size:20px}
+.about h2{
+  margin-bottom:12px;
+  font-size:20px;
+}
 
 .about p{
   color:var(--muted);
@@ -248,7 +308,10 @@ footer{
   font-size:12px;
 }
 
-footer a{color:var(--mint);text-decoration:none}
+footer a{
+  color:var(--mint);
+  text-decoration:none;
+}
 
 @media(max-width:500px){
   .hero h2{font-size:25px}
@@ -262,6 +325,7 @@ footer a{color:var(--mint);text-decoration:none}
 
 <header>
   <div class="header-inner">
+
     <div class="brand">
       <div class="logo">H</div>
       <div>
@@ -275,16 +339,24 @@ footer a{color:var(--mint);text-decoration:none}
        target="_blank" rel="noopener">
       GitHub Releases ↗
     </a>
+
   </div>
 </header>
 
 <section class="hero">
+
   <h2>Welcome to <span>HAAT APPS</span></h2>
+
   <p>
     Discover useful Android applications developed by Haat.
-    Download the latest available versions directly from our official website.
+    Download the latest available versions directly from our
+    official website.
   </p>
-  <a href="#apps" class="hero-button">Explore Apps ↓</a>
+
+  <a href="#apps" class="hero-button">
+    Explore Apps ↓
+  </a>
+
 </section>
 
 <main id="apps">
@@ -297,44 +369,71 @@ footer a{color:var(--mint);text-decoration:none}
   <div class="app-grid" id="appGrid"></div>
 
   <section class="about">
+
     <h2>About HAAT APPS</h2>
+
     <p>
       HAAT APPS is an independent Android application platform.
       We develop applications for social networking, shopping,
       entertainment, education and productivity.
+
       All published APK files are distributed through our official
       GitHub Releases.
     </p>
+
   </section>
 
 </main>
 
 <footer>
-  <p>© <span id="year"></span> HAAT APPS. All rights reserved.</p>
-  <p style="margin-top:9px">
-    <a href="https://github.com/mushfiqrohim85-wq/haat-apps"
-       target="_blank" rel="noopener">GitHub Repository</a>
-    &nbsp; · &nbsp;
-    <a href="https://github.com/mushfiqrohim85-wq/haat-apps/releases"
-       target="_blank" rel="noopener">All Releases</a>
+
+  <p>
+    © <span id="year"></span> HAAT APPS. All rights reserved.
   </p>
+
+  <p style="margin-top:9px">
+
+    <a href="https://github.com/mushfiqrohim85-wq/haat-apps"
+       target="_blank" rel="noopener">
+      GitHub Repository
+    </a>
+
+    &nbsp; · &nbsp;
+
+    <a href="https://github.com/mushfiqrohim85-wq/haat-apps/releases"
+       target="_blank" rel="noopener">
+      All Releases
+    </a>
+
+  </p>
+
 </footer>
 
 <script>
 "use strict";
 
+/* GITHUB SETTINGS */
+
 const GITHUB_OWNER = "mushfiqrohim85-wq";
 const GITHUB_REPO = "haat-apps";
 
+const GITHUB_RELEASES =
+  `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
+
+
+/* APPLICATION LIST */
+
 const apps = [
+
   {
     id:"connect",
     name:"Connect Social",
     icon:"🌐",
     type:"Social · Community · Chat",
     description:"Connect with friends, share photos and videos, watch reels, chat and stay connected.",
-    releaseTag:"Connect2.0"
+    releaseTag:"2.0.1"
   },
+
   {
     id:"haatbazar",
     name:"HaatBazar",
@@ -343,6 +442,7 @@ const apps = [
     description:"কেনাকাটা, পণ্য বিক্রি এবং অনলাইন ব্যবসার ডিজিটাল হাটবাজার।",
     releaseTag:"HaatBazar,customerapp,onlinemarketplace"
   },
+
   {
     id:"videomaster",
     name:"Video Master",
@@ -351,6 +451,7 @@ const apps = [
     description:"Create and edit videos with music, text and creative tools.",
     comingSoon:true
   },
+
   {
     id:"ludoking",
     name:"Ludo King 2D",
@@ -359,6 +460,7 @@ const apps = [
     description:"Enjoy an exciting Ludo experience with friends and AI players.",
     comingSoon:true
   },
+
   {
     id:"brainbloom",
     name:"BrainBloom Kids",
@@ -367,6 +469,7 @@ const apps = [
     description:"A fun learning experience for children in Bangla and English.",
     comingSoon:true
   },
+
   {
     id:"keyboard",
     name:"Premium Keyboard",
@@ -375,6 +478,7 @@ const apps = [
     description:"A customizable Bangla and English keyboard for Android.",
     comingSoon:true
   },
+
   {
     id:"assistant",
     name:"Personal AI Phone Assistant",
@@ -383,12 +487,18 @@ const apps = [
     description:"Your personal voice assistant for everyday phone tasks.",
     comingSoon:true
   }
+
 ];
+
 
 const grid = document.getElementById("appGrid");
 const appDownloadLinks = {};
 
+
+/* SECURITY */
+
 function escapeHTML(value){
+
   return String(value).replace(/[&<>"']/g, char => ({
     "&":"&amp;",
     "<":"&lt;",
@@ -396,29 +506,52 @@ function escapeHTML(value){
     '"':"&quot;",
     "'":"&#039;"
   })[char]);
+
 }
+
+
+/* RELEASE URL */
 
 function releasePage(tag){
-  return "https://github.com/" +
-    GITHUB_OWNER + "/" + GITHUB_REPO +
-    "/releases/tag/" + encodeURIComponent(tag);
+
+  return GITHUB_RELEASES +
+    "/tag/" + encodeURIComponent(tag);
+
 }
 
+
+/* CARD */
+
 function createCard(app){
+
   const card = document.createElement("article");
+
   card.className = "app-card";
   card.id = "app-" + app.id;
 
   card.innerHTML = `
+
     <div class="app-top">
-      <div class="app-icon">${app.icon}</div>
-      <div class="app-info">
-        <h3>${escapeHTML(app.name)}</h3>
-        <div class="app-type">${escapeHTML(app.type)}</div>
+
+      <div class="app-icon">
+        ${escapeHTML(app.icon)}
       </div>
+
+      <div class="app-info">
+
+        <h3>${escapeHTML(app.name)}</h3>
+
+        <div class="app-type">
+          ${escapeHTML(app.type)}
+        </div>
+
+      </div>
+
     </div>
 
-    <p class="app-desc">${escapeHTML(app.description)}</p>
+    <p class="app-desc">
+      ${escapeHTML(app.description)}
+    </p>
 
     <div class="app-status loading" id="status-${app.id}">
       Checking availability...
@@ -427,62 +560,109 @@ function createCard(app){
     <div class="release-info" id="version-${app.id}"></div>
 
     <div class="app-actions" id="actions-${app.id}">
-      <button class="btn btn-disabled" disabled>Please wait...</button>
+
+      <button class="btn btn-disabled" disabled>
+        Please wait...
+      </button>
+
     </div>
+
   `;
 
   grid.appendChild(card);
+
 }
+
+
+/* STATUS */
 
 function setStatus(id,message,type=""){
-  const status = document.getElementById("status-" + id);
+
+  const status =
+    document.getElementById("status-" + id);
+
   if(!status) return;
+
   status.className = "app-status " + type;
   status.textContent = message;
+
 }
+
+
+/* ACTIONS */
 
 function setActions(id,html){
-  const actions = document.getElementById("actions-" + id);
-  if(actions) actions.innerHTML = html;
+
+  const actions =
+    document.getElementById("actions-" + id);
+
+  if(actions){
+    actions.innerHTML = html;
+  }
+
 }
 
+
+/* COMING SOON */
+
 function regularComingSoon(app){
+
   setStatus(app.id,"Coming Soon","soon");
 
   setActions(app.id,`
+
     <button class="btn btn-disabled" disabled>
       Coming Soon
     </button>
+
   `);
+
 }
 
+
+/* RELEASE ERROR */
+
 function showReleaseError(app){
+
   setStatus(app.id,"Release information unavailable","error");
 
   setActions(app.id,`
+
     <a class="btn btn-secondary"
        style="grid-column:1/-1"
        href="${releasePage(app.releaseTag)}"
        target="_blank" rel="noopener">
+
        View GitHub Release ↗
+
     </a>
+
   `);
+
 }
 
+
+/* LOAD GITHUB RELEASE */
+
 async function loadAppRelease(app){
+
   try{
+
     const apiURL =
       "https://api.github.com/repos/" +
       GITHUB_OWNER + "/" + GITHUB_REPO +
-      "/releases/tags/" + encodeURIComponent(app.releaseTag);
+      "/releases/tags/" +
+      encodeURIComponent(app.releaseTag);
 
     const response = await fetch(apiURL,{
-      headers:{"Accept":"application/vnd.github+json"},
+      headers:{
+        "Accept":"application/vnd.github+json"
+      },
       cache:"no-store"
     });
 
     if(!response.ok){
-      throw new Error("GitHub API returned " + response.status);
+      throw new Error("GitHub API: " + response.status);
     }
 
     const release = await response.json();
@@ -492,29 +672,40 @@ async function loadAppRelease(app){
     );
 
     if(!apk){
+
       setStatus(app.id,"APK পাওয়া যায়নি","error");
 
       setActions(app.id,`
+
         <a class="btn btn-secondary"
            style="grid-column:1/-1"
            href="${release.html_url}"
            target="_blank" rel="noopener">
+
            View GitHub Release ↗
+
         </a>
+
       `);
+
       return;
+
     }
 
     const downloadURL = apk.browser_download_url;
+
     appDownloadLinks[app.id] = downloadURL;
 
     const versionElement =
       document.getElementById("version-" + app.id);
 
     if(versionElement){
+
       versionElement.textContent =
-        "Version: " + (release.name || release.tag_name) +
+        "Version: " +
+        (release.name || release.tag_name) +
         " · APK: " + apk.name;
+
     }
 
     setStatus(app.id,"Latest Version Available");
@@ -522,26 +713,37 @@ async function loadAppRelease(app){
     let shareButtons = "";
 
     if(app.id === "connect"){
+
       shareButtons = `
+
         <button class="btn btn-secondary"
                 type="button"
                 onclick="copyAppLink('connect')">
+
           Copy Link
+
         </button>
 
         <button class="btn btn-secondary"
                 type="button"
                 onclick="shareApp('connect')">
+
           Share App
+
         </button>
+
       `;
+
     }
 
     setActions(app.id,`
+
       <a class="btn btn-download"
          href="${downloadURL}"
          target="_blank" rel="noopener">
+
          ⬇ Download APK
+
       </a>
 
       ${shareButtons}
@@ -550,75 +752,140 @@ async function loadAppRelease(app){
          style="grid-column:1/-1"
          href="${release.html_url}"
          target="_blank" rel="noopener">
+
          View GitHub Release ↗
+
       </a>
+
     `);
 
   }catch(error){
-    console.error("Release error:",app.name,error);
+
+    console.error(
+      "Release error:",
+      app.name,
+      error
+    );
+
     showReleaseError(app);
+
   }
+
 }
 
+
+/* COPY LINK */
+
 async function copyAppLink(id){
+
   const url = appDownloadLinks[id];
 
   if(!url){
+
     alert("Download link পাওয়া যায়নি।");
     return;
+
   }
 
   try{
+
     await navigator.clipboard.writeText(url);
+
     alert("Download link copied!");
+
   }catch(error){
-    window.prompt("Copy this download link:",url);
+
+    window.prompt(
+      "Copy this download link:",
+      url
+    );
+
   }
+
 }
 
+
+/* SHARE APP */
+
 async function shareApp(id){
+
   const url = appDownloadLinks[id];
 
   if(!url){
+
     alert("Download link পাওয়া যায়নি।");
     return;
+
   }
 
+  const app = apps.find(item => item.id === id);
+
   const data = {
-    title:"Connect Social",
+
+    title:app ? app.name : "HAAT APPS",
+
     text:"Download Connect Social — Connect with friends and share moments!",
+
     url:url
+
   };
 
   if(navigator.share){
+
     try{
+
       await navigator.share(data);
+
     }catch(error){
+
       if(error.name !== "AbortError"){
         copyAppLink(id);
       }
+
     }
+
   }else{
+
     copyAppLink(id);
+
   }
+
 }
 
+
+/* START WEBSITE */
+
 function start(){
+
   apps.forEach(app => createCard(app));
 
   apps.forEach(app => {
-    if(app.releaseTag){
-      loadAppRelease(app);
-    }else{
+
+    if(app.comingSoon){
+
       regularComingSoon(app);
+
+    }else if(app.releaseTag){
+
+      loadAppRelease(app);
+
     }
+
   });
+
 }
+
+
+/* FOOTER YEAR */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
+
+/* RUN */
+
 start();
+
 </script>
 
 </body>
